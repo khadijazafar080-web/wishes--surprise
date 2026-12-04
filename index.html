@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise 🎂</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&display=swap');
+
+    :root {
+      --bg-grad: linear-gradient(135deg, #ffe6f0 0%, #fff0f5 50%, #f3e5f5 100%);
+      --primary: #ff4d8d;
+      --primary-dark: #d81b60;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text: #3d2438;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatUp 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      width: 92%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 30px 22px;
+      box-shadow: 0 18px 40px rgba(255, 77, 141, 0.18);
+      border: 2px solid #fff;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeInScale 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-shadow: 1px 2px 0px rgba(255, 182, 193, 0.5);
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #5c3a54;
+      margin-bottom: 18px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid #f48fb1;
+      border-radius: 16px;
+      outline: none;
+      text-align: center;
+      margin-bottom: 16px;
+      background: #fff9fb;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.15);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff4d8d, #ff758c);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.35);
+      transition: transform 0.18s, box-shadow 0.18s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(255, 77, 141, 0.45);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    .error-msg {
+      color: #e53935;
+      font-size: 0.92rem;
+      margin-top: -8px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .interactive-box {
+      font-size: 110px;
+      cursor: pointer;
+      display: inline-block;
+      margin: 15px 0;
+      transition: transform 0.15s;
+    }
+
+    .interactive-box:active {
+      transform: scale(0.88);
+    }
+
+    .shake {
+      animation: shakeAnim 0.4s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.1); }
+      50% { transform: rotate(12deg) scale(1.15); }
+      75% { transform: rotate(-8deg) scale(1.08); }
+    }
+
+    .click-badge {
+      display: inline-block;
+      background: #fce4ec;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .treats-tray {
+      min-height: 55px;
+      font-size: 38px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .pop-item {
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Stylish Paragraph Card (No Numbering) */
+    .stylish-wish-card {
+      background: linear-gradient(145deg, #fff5f8 0%, #ffffff 50%, #fdf2ff 100%);
+      border: 2px solid #f8bbd0;
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(255, 77, 141, 0.12);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stylish-wish-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 77, 141, 0.2);
+    }
+
+    .wish-top-emojis {
+      font-size: 26px;
+      margin-bottom: 10px;
+      letter-spacing: 4px;
+    }
+
+    .wish-paragraph {
+      font-size: 1.04rem;
+      line-height: 1.75;
+      color: #4a2342;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .wish-highlight {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .wish-bottom-emojis {
+      font-size: 24px;
+      letter-spacing: 4px;
+    }
+
+    .teddy-scene {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      margin: 10px 0 18px;
+      padding: 15px;
+      border-radius: 24px;
+      background: radial-gradient(circle, #fff0f6 0%, transparent 75%);
+    }
+
+    .balloons-cluster {
+      font-size: 46px;
+      letter-spacing: -6px;
+      animation: floatBalloons 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBalloons {
+      from { transform: translateY(0px) rotate(-3deg); }
+      to { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .teddy-char {
+      font-size: 95px;
+      line-height: 1;
+      margin-top: -10px;
+    }
+
+    /* Birthday Room Decoration Picture Frame (Click to Switch) */
+    .decor-frame {
+      background: #ffffff;
+      border: 3px solid #f8bbd0;
+      border-radius: 22px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 12px 28px rgba(255, 77, 141, 0.16);
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .decor-frame:active {
+      transform: scale(0.97);
+    }
+
+    .decor-image-box {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.06);
+    }
+
+    .decor-image-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .decor-caption {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+      margin-top: 12px;
+      text-shadow: 1px 1px 0px #fce4ec;
+    }
+
+    .decor-hint {
+      font-size: 0.85rem;
+      color: #8e5a7c;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .choco-reveal-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.9rem;
+      color: #6d1b7b;
+      margin: 12px 0;
+      display: none;
+      animation: popIn 0.5s ease;
+    }
+
+    .cake-wrapper {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      margin: 15px 0;
+    }
+
+    .cake-emoji {
+      font-size: 115px;
+      display: block;
+      transition: transform 0.2s;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      animation: flicker 0.4s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+      to { transform: translateX(-50%) scale(1.18); opacity: 1; }
+    }
+
+    .stickers-banner {
+      display: none;
+      font-size: 34px;
+      margin: 10px 0;
+      animation: popIn 0.5s ease;
+    }
+
+    .congrats-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffb300, #ff6f00);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 0 6px 15px rgba(255, 111, 0, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .finale-text {
+      display: none;
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-top: 10px;
+      animation: popIn 0.6s ease;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+
+    <!-- STEP 1: Enter Name -->
+    <div class="screen active" id="screen-1">
+      <div style="font-size: 54px; margin-bottom: 6px;">🔐✨</div>
+      <h1>Special Surprise!</h1>
+      <p>Apna pyara sa <strong>naam</strong> likhein aur surprise kholein:</p>
+      <input type="text" id="name-input" placeholder="Apna naam likhein..." autocomplete="off" />
+      <div class="error-msg" id="code-error">Please pehle apna naam likhein! 😊</div>
+      <button class="btn" onclick="unlockSurprise()">Unlock Surprise 🎁</button>
+    </div>
+
+    <!-- STEP 2: Gift Box (3 Clicks) -->
+    <div class="screen" id="screen-2">
+      <h2>Hello, <span class="user-name-display">Friend</span>! 💖</h2>
+      <p>Aapke liye ek special gift box aaya hai! Isay <strong>3 dafa click</strong> karein:</p>
+      <div class="click-badge" id="gift-counter">Clicks: 0 / 3</div>
+      <br />
+      <div class="interactive-box" id="gift-box" onclick="clickGiftBox()">🎁</div>
+      <div class="treats-tray" id="treats-tray"></div>
+      <div id="surprise-trigger-wrap" style="display:none; margin-top: 14px;">
+        <button class="btn btn-pulse" onclick="goToScreen(3)">🎉 Birthday Surprise 🎉</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Stylish Paragraph Birthday Wishes (No Numbering) -->
+    <div class="screen" id="screen-3">
+      <h1>Happy Birthday <span class="user-name-display">You</span>! 🎂</h1>
+      <p style="font-size:0.9rem; margin-bottom:10px;">Is card par <strong>click</strong> karke aage barhein ✨</p>
+      
+      <div class="stylish-wish-card" onclick="goToScreen(4)">
+        <div class="wish-top-emojis">✨💖🎈🌸✨</div>
+        <div class="wish-paragraph">
+          Happy Birthday, <span class="wish-highlight user-name-display">You</span>! 🎂 Aaj ka din aapki tarah hi behad khoobsurat aur khaas hai. Dil se dua hai ke aapki zindagi ka har lamha khushiyon, muskurahaton aur dher saari kamyabiyon se bhara rahe 🌟. Allah aapko hamesha sehat, lambi umar aur har wo khushi ata farmaye jis ke aap haqdar hain 🤲💐. Aapke saare khwab poore hon, har naya saal aapke liye barkatein laye, aur aapki yeh pyari si muskurahat hamesha yunhi chamakti rahe 😊🍫💝.
+        </div>
+        <div class="wish-bottom-emojis">🧸🎁🎊🥳💫</div>
+      </div>
+
+      <button class="btn" onclick="goToScreen(4)">Tap Card to Continue ➡️</button>
+    </div>
+
+    <!-- STEP 4: Cute Teddy Holding Balloons (2 Clicks) -->
+    <div class="screen" id="screen-4">
+      <h2>A Cute Friend For You! 🎈</h2>
+      <p>Is pyaray se teddy bear par <strong>2 dafa click</strong> karein:</p>
+      <div class="click-badge" id="teddy-counter">Clicks: 0 / 2</div>
+      <br />
+      <div class="teddy-scene" id="teddy-box" onclick="clickTeddy()">
+        <div class="balloons-cluster">🎈🎈🎈</div>
+        <div class="teddy-char">🧸</div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Built-in Birthday Decoration Pictures (Click to switch + Happy Birthday [Name]) -->
+    <div class="screen" id="screen-5">
+      <h2>Birthday Celebration 🎊</h2>
+      <p style="font-size:0.9rem; margin-bottom:10px;">Picture par <strong>click</strong> karein agli decoration dekhne ke liye:</p>
+      
+      <div class="decor-frame" onclick="nextDecorScene()">
+        <div class="decor-image-box" id="decor-scene-container">
+          <!-- Built-in SVG Birthday Decoration Scene rendered by JS -->
+        </div>
+        <div class="decor-caption">
+          Happy Birthday <span class="user-name-display">You</span>! 🎂🎈
+        </div>
+        <div class="decor-hint" id="decor-hint-text">👆 Picture par click karein (1 / 2)</div>
+      </div>
+
+      <button class="btn" onclick="goToScreen(6)">Next ➡️</button>
+    </div>
+
+    <!-- STEP 6: Chocolate (2 Clicks -> Happy Birthday) -->
+    <div class="screen" id="screen-6">
+      <h2>Sweet Treat Time! 🍫</h2>
+      <p>Is chocolate par <strong>2 dafa click</strong> karein:</p>
+      <div class="click-badge" id="choco-counter">Clicks: 0 / 2</div>
+      <br />
+      <div class="interactive-box" id="choco-box" onclick="clickChocolate()">🍫</div>
+      <div class="choco-reveal-text" id="choco-hb-text">
+        Happy Birthday <span class="user-name-display">You</span>! 🎂💖
+      </div>
+      <div id="choco-next-wrap" style="display:none; margin-top:12px;">
+        <button class="btn" onclick="goToScreen(7)">Cut The Cake 🎂</button>
+      </div>
+    </div>
+
+    <!-- STEP 7: Cake -> Click -> Congratulations Stickers + Happy Birthday Again -->
+    <div class="screen" id="screen-7">
+      <h2>Make a Wish, <span class="user-name-display">You</span>! 🕯️</h2>
+      <p id="cake-instruction">Is pyaray se cake par <strong>click</strong> karein:</p>
+      <div class="cake-wrapper" id="cake-box" onclick="clickCake()">
+        <span class="candle-flame" id="candle-flame">🔥</span>
+        <span class="cake-emoji">🎂</span>
+      </div>
+      <div class="stickers-banner" id="stickers-banner">
+        <div class="congrats-badge">🎊 CONGRATULATIONS! 🎊</div>
+        <div>🥳🎈🎉🧸💐🍫✨</div>
+      </div>
+      <div class="finale-text" id="finale-text">
+        Happy Birthday Again, <span class="user-name-display">You</span>! 💖🎂
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let recipientName = "Friend";
+    let giftClicks = 0;
+    let teddyClicks = 0;
+    let decorIndex = 0;
+    let chocoClicks = 0;
+    let cakeClicked = false;
+
+    // 2 Built-in Birthday Room Decoration Scenes (Balloons, Banner, Cake, Lights, Gifts)
+    const decorScenes = [
+      // Scene 1: Pink & Gold Room Decoration with Balloons, Bunting Banner, Cake & Gifts
+      `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe0ec"/>
+            <stop offset="100%" stop-color="#fff5f8"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="260" fill="url(#wall1)"/>
+        <!-- Floor / Table -->
+        <rect x="0" y="195" width="400" height="65" fill="#f8bbd0"/>
+        <rect x="0" y="192" width="400" height="6" fill="#f48fb1"/>
+        
+        <!-- Fairy Lights & Bunting Flags -->
+        <path d="M 10 20 Q 200 75 390 20" stroke="#d81b60" stroke-width="2.5" fill="none"/>
+        <polygon points="45,33 65,38 52,56" fill="#ff4081"/>
+        <polygon points="85,43 105,46 93,65" fill="#ffb300"/>
+        <polygon points="128,49 148,51 137,70" fill="#7c4dff"/>
+        <polygon points="172,52 192,52 182,72" fill="#00bcd4"/>
+        <polygon points="215,52 235,51 225,71" fill="#ff4081"/>
+        <polygon points="258,49 278,46 269,66" fill="#ffb300"/>
+        <polygon points="300,43 320,38 312,58" fill="#7c4dff"/>
+        <polygon points="340,33 358,27 352,47" fill="#00bcd4"/>
+
+        <!-- Happy Birthday Banner on Wall -->
+        <rect x="95" y="76" width="210" height="36" rx="12" fill="#ffffff" stroke="#ff4d8d" stroke-width="2.5"/>
+        <text x="200" y="100" font-family="sans-serif" font-size="16" font-weight="bold" fill="#d81b60" text-anchor="middle">🎉 HAPPY BIRTHDAY 🎉</text>
+
+        <!-- Left Balloons Bunch -->
+        <path d="M 55 120 Q 45 160 52 195" stroke="#ad1457" stroke-width="1.5" fill="none"/>
+        <path d="M 35 135 Q 42 165 52 195" stroke="#ad1457" stroke-width="1.5" fill="none"/>
+        <path d="M 75 135 Q 60 165 52 195" stroke="#ad1457" stroke-width="1.5" fill="none"/>
+        <ellipse cx="35" cy="115" rx="18" ry="22" fill="#ff4081"/>
+        <ellipse cx="75" cy="115" rx="18" ry="22" fill="#ffb300"/>
+        <ellipse cx="55" cy="98" rx="20" ry="24" fill="#9c27b0"/>
+
+        <!-- Right Balloons Bunch -->
+        <path d="M 345 120 Q 355 160 348 195" stroke="#ad1457" stroke-width="1.5" fill="none"/>
+        <path d="M 325 135 Q 340 165 348 195" stroke="#ad1457" stroke-width="1.5" fill="none"/>
+        <path d="M 365 135 Q 358 165 348 195" stroke="#ad1457" stroke-width="1.5" fill="none"/>
+        <ellipse cx="325" cy="115" rx="18" ry="22" fill="#00bcd4"/>
+        <ellipse cx="365" cy="115" rx="18" ry="22" fill="#ff4081"/>
+        <ellipse cx="345" cy="98" rx="20" ry="24" fill="#ffca28"/>
+
+        <!-- Center Cake on Stand -->
+        <rect x="160" y="196" width="80" height="8" rx="4" fill="#ffffff"/>
+        <rect x="194" y="182" width="12" height="16" fill="#ffffff"/>
+        <rect x="155" y="158" width="90" height="25" rx="6" fill="#ff80ab"/>
+        <rect x="168" y="138" width="64" height="22" rx="6" fill="#fff0f5"/>
+        <!-- Candles -->
+        <rect x="184" y="124" width="4" height="14" fill="#ffb300"/>
+        <circle cx="186" cy="120" r="3.5" fill="#ff5722"/>
+        <rect x="198" y="122" width="4" height="16" fill="#00bcd4"/>
+        <circle cx="200" cy="118" r="3.5" fill="#ff5722"/>
+        <rect x="212" y="124" width="4" height="14" fill="#7c4dff"/>
+        <circle cx="214" cy="120" r="3.5" fill="#ff5722"/>
+
+        <!-- Gift Boxes on Table -->
+        <rect x="95" y="172" width="34" height="28" rx="4" fill="#7c4dff"/>
+        <rect x="109" y="172" width="6" height="28" fill="#ffd54f"/>
+        <rect x="272" y="175" width="32" height="25" rx="4" fill="#ff4081"/>
+        <rect x="285" y="175" width="6" height="25" fill="#ffffff"/>
+
+        <!-- Sparkles -->
+        <text x="120" y="130" font-size="16">✨</text>
+        <text x="275" y="130" font-size="16">✨</text>
+      </svg>`,
+
+      // Scene 2: Evening Golden Lights & Balloon Arch Celebration Scene
+      `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wall2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f3e5f5"/>
+            <stop offset="50%" stop-color="#fce4ec"/>
+            <stop offset="100%" stop-color="#fff8e1"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="260" fill="url(#wall2)"/>
+        <rect x="0" y="198" width="400" height="62" fill="#e1bee7"/>
+
+        <!-- Balloon Arch -->
+        <circle cx="55" cy="180" r="18" fill="#ff4081"/>
+        <circle cx="62" cy="150" r="19" fill="#ffb300"/>
+        <circle cx="78" cy="122" r="18" fill="#ab47bc"/>
+        <circle cx="102" cy="96" r="20" fill="#ff80ab"/>
+        <circle cx="132" cy="76" r="19" fill="#ffd54f"/>
+        <circle cx="165" cy="64" r="20" fill="#ec407a"/>
+        <circle cx="200" cy="60" r="21" fill="#7e57c2"/>
+        <circle cx="235" cy="64" r="20" fill="#ffca28"/>
+        <circle cx="268" cy="76" r="19" fill="#ff4081"/>
+        <circle cx="298" cy="96" r="20" fill="#ab47bc"/>
+        <circle cx="322" cy="122" r="18" fill="#ffb300"/>
+        <circle cx="338" cy="150" r="19" fill="#ff80ab"/>
+        <circle cx="345" cy="180" r="18" fill="#7e57c2"/>
+
+        <!-- Neon / Gold Sign Inside Arch -->
+        <rect x="115" y="96" width="170" height="34" rx="17" fill="#fffde7" stroke="#ffb300" stroke-width="2.5"/>
+        <text x="200" y="118" font-family="sans-serif" font-size="14" font-weight="bold" fill="#8e24aa" text-anchor="middle">✨ BEST WISHES ✨</text>
+
+        <!-- Big Tiered Celebration Cake -->
+        <rect x="148" y="170" width="104" height="30" rx="8" fill="#ce93d8"/>
+        <rect x="163" y="146" width="74" height="26" rx="7" fill="#f48fb1"/>
+        <rect x="178" y="128" width="44" height="20" rx="6" fill="#ffffff"/>
+        <!-- Sparkler on Top -->
+        <rect x="198" y="112" width="4" height="16" fill="#ff6f00"/>
+        <text x="191" y="112" font-size="18">🎇</text>
+
+        <!-- Cute Teddy & Flowers Beside Cake -->
+        <text x="95" y="192" font-size="36">🧸</text>
+        <text x="268" y="192" font-size="34">💐</text>
+        <text x="35" y="65" font-size="20">🎈</text>
+        <text x="345" y="65" font-size="20">🎈</text>
+      </svg>`
+    ];
+
+    function initParticles() {
+      const icons = ["💖", "✨", "🎈", "🌸", "🍫", "🧸"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "bg-particle";
+        el.innerText = icons[i % icons.length];
+        el.style.left = Math.random() * 95 + "vw";
+        el.style.animationDuration = (7 + Math.random() * 7) + "s";
+        el.style.animationDelay = (Math.random() * 5) + "s";
+        document.body.appendChild(el);
+      }
+    }
+    initParticles();
+
+    function goToScreen(num) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + num).classList.add("active");
+      if (num === 5) renderDecorScene();
+    }
+
+    function updateNameDisplays() {
+      document.querySelectorAll(".user-name-display").forEach(el => {
+        el.innerText = recipientName;
+      });
+    }
+
+    function unlockSurprise() {
+      const inputVal = document.getElementById("name-input").value.trim();
+      const err = document.getElementById("code-error");
+
+      if (!inputVal) {
+        err.style.display = "block";
+        return;
+      }
+
+      err.style.display = "none";
+      recipientName = inputVal;
+      updateNameDisplays();
+      launchConfetti(45);
+      goToScreen(2);
+    }
+
+    document.getElementById("name-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") unlockSurprise();
+    });
+
+    function clickGiftBox() {
+      if (giftClicks >= 3) return;
+      giftClicks++;
+      const box = document.getElementById("gift-box");
+      const tray = document.getElementById("treats-tray");
+      document.getElementById("gift-counter").innerText = `Clicks: ${giftClicks} / 3`;
+
+      box.classList.remove("shake");
+      void box.offsetWidth;
+      box.classList.add("shake");
+
+      const rewards = [
+        ["🍫", "🍬"],
+        ["🧸", "🍫"],
+        ["🧸", "🍫", "🍭"]
+      ];
+
+      rewards[giftClicks - 1].forEach(emoji => {
+        const span = document.createElement("span");
+        span.className = "pop-item";
+        span.innerText = emoji;
+        tray.appendChild(span);
+      });
+
+      if (giftClicks === 3) {
+        box.innerText = "🎊";
+        launchConfetti(60);
+        document.getElementById("surprise-trigger-wrap").style.display = "block";
+      }
+    }
+
+    function clickTeddy() {
+      if (teddyClicks >= 2) return;
+      teddyClicks++;
+      document.getElementById("teddy-counter").innerText = `Clicks: ${teddyClicks} / 2`;
+      const box = document.getElementById("teddy-box");
+      box.classList.remove("shake");
+      void box.offsetWidth;
+      box.classList.add("shake");
+
+      if (teddyClicks === 2) {
+        launchConfetti(50);
+        setTimeout(() => goToScreen(5), 550);
+      }
+    }
+
+    function renderDecorScene() {
+      document.getElementById("decor-scene-container").innerHTML = decorScenes[decorIndex];
+      document.getElementById("decor-hint-text").innerText = `👆 Picture par click karein (${decorIndex + 1} / ${decorScenes.length})`;
+    }
+
+    function nextDecorScene() {
+      decorIndex = (decorIndex + 1) % decorScenes.length;
+      renderDecorScene();
+      launchConfetti(35);
+    }
+
+    function clickChocolate() {
+      if (chocoClicks >= 2) return;
+      chocoClicks++;
+      document.getElementById("choco-counter").innerText = `Clicks: ${chocoClicks} / 2`;
+      const box = document.getElementById("choco-box");
+      box.classList.remove("shake");
+      void box.offsetWidth;
+      box.classList.add("shake");
+
+      if (chocoClicks === 2) {
+        box.innerText = "🍫✨";
+        document.getElementById("choco-hb-text").style.display = "block";
+        document.getElementById("choco-next-wrap").style.display = "block";
+        launchConfetti(70);
+      }
+    }
+
+    function clickCake() {
+      if (cakeClicked) return;
+      cakeClicked = true;
+      document.getElementById("candle-flame").style.display = "none";
+      document.getElementById("cake-instruction").innerText = "Wish granted! 🎊";
+      document.getElementById("stickers-banner").style.display = "block";
+      document.getElementById("finale-text").style.display = "block";
+      launchConfetti(130);
+    }
+
+    function launchConfetti(count) {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#ff4d8d", "#ffb300", "#00e5ff", "#7c4dff", "#ff4081", "#69f0ae"];
+      const pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: 5 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.vy;
+          p.x += p.vx;
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
